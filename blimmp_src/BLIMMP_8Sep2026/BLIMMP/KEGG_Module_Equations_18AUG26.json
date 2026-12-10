@@ -633,10 +633,26 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K05827*K05828*K05829*K05830*K05831"
+            "equation": "K05827"
+          },
+          {
+            "step": 2,
+            "equation": "K05828"
+          },
+          {
+            "step": 3,
+            "equation": "K05829"
+          },
+          {
+            "step": 4,
+            "equation": "K05830"
+          },
+          {
+            "step": 5,
+            "equation": "K05831"
           }
         ],
-        "steps_inline": "step 1: K05827*K05828*K05829*K05830*K05831"
+        "steps_inline": "step 1: K05827  step 2: K05828  step 3: K05829  step 4: K05830  step 5: K05831"
       }
     ]
   },
@@ -1192,10 +1208,18 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K00626*K01641*K01640"
+            "equation": "K00626"
+          },
+          {
+            "step": 2,
+            "equation": "K01641"
+          },
+          {
+            "step": 3,
+            "equation": "K01640"
           }
         ],
-        "steps_inline": "step 1: K00626*K01641*K01640"
+        "steps_inline": "step 1: K00626  step 2: K01641  step 3: K01640"
       },
       {
         "line": 2,
@@ -1497,10 +1521,18 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K00826*K00606*K00077"
+            "equation": "K00826"
+          },
+          {
+            "step": 2,
+            "equation": "K00606"
+          },
+          {
+            "step": 3,
+            "equation": "K00077"
           }
         ],
-        "steps_inline": "step 1: K00826*K00606*K00077"
+        "steps_inline": "step 1: K00826  step 2: K00606  step 3: K00077"
       },
       {
         "line": 2,
@@ -1596,20 +1628,36 @@
         "steps": [
           {
             "step": 1,
-            "equation": "(1 - ((1 - (K00798))*(1 - (K19221))))*K02232*(1 - ((1 - (K02225))*(1 - (K02227))))*K02231"
+            "equation": "(1 - ((1 - (K00798))*(1 - (K19221))))"
+          },
+          {
+            "step": 2,
+            "equation": "K02232"
+          },
+          {
+            "step": 3,
+            "equation": "(1 - ((1 - (K02225))*(1 - (K02227))))"
+          },
+          {
+            "step": 4,
+            "equation": "K02231"
           }
         ],
-        "steps_inline": "step 1: (1 - ((1 - (K00798))*(1 - (K19221))))*K02232*(1 - ((1 - (K02225))*(1 - (K02227))))*K02231"
+        "steps_inline": "step 1: (1 - ((1 - (K00798))*(1 - (K19221))))  step 2: K02232  step 3: (1 - ((1 - (K02225))*(1 - (K02227))))  step 4: K02231"
       },
       {
         "line": 2,
         "steps": [
           {
             "step": 1,
-            "equation": "K00768*(1 - ((1 - (K02226))*(1 - (K22316))))"
+            "equation": "K00768"
+          },
+          {
+            "step": 2,
+            "equation": "(1 - ((1 - (K02226))*(1 - (K22316))))"
           }
         ],
-        "steps_inline": "step 1: K00768*(1 - ((1 - (K02226))*(1 - (K22316))))"
+        "steps_inline": "step 1: K00768  step 2: (1 - ((1 - (K02226))*(1 - (K22316))))"
       },
       {
         "line": 3,
@@ -1679,10 +1727,18 @@
         "steps": [
           {
             "step": 1,
-            "equation": "(1 - ((1 - (K01497))*(1 - (K14652))))*(1 - ((1 - (K01498*K00082))*(1 - (K11752))))*(1 - ((1 - (K22912))*(1 - (K20860))*(1 - (K20861))*(1 - (K20862))*(1 - (K21063))*(1 - (K21064))))"
+            "equation": "(1 - ((1 - (K01497))*(1 - (K14652))))"
+          },
+          {
+            "step": 2,
+            "equation": "(1 - ((1 - (K01498*K00082))*(1 - (K11752))))"
+          },
+          {
+            "step": 3,
+            "equation": "(1 - ((1 - (K22912))*(1 - (K20860))*(1 - (K20861))*(1 - (K20862))*(1 - (K21063))*(1 - (K21064))))"
           }
         ],
-        "steps_inline": "step 1: (1 - ((1 - (K01497))*(1 - (K14652))))*(1 - ((1 - (K01498*K00082))*(1 - (K11752))))*(1 - ((1 - (K22912))*(1 - (K20860))*(1 - (K20861))*(1 - (K20862))*(1 - (K21063))*(1 - (K21064))))"
+        "steps_inline": "step 1: (1 - ((1 - (K01497))*(1 - (K14652))))  step 2: (1 - ((1 - (K01498*K00082))*(1 - (K11752))))  step 3: (1 - ((1 - (K22912))*(1 - (K20860))*(1 - (K20861))*(1 - (K20862))*(1 - (K21063))*(1 - (K21064))))"
       },
       {
         "line": 2,
@@ -1699,10 +1755,18 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K00794*K00793*(1 - ((1 - (K20884*K22949))*(1 - (K11753))))"
+            "equation": "K00794"
+          },
+          {
+            "step": 2,
+            "equation": "K00793"
+          },
+          {
+            "step": 3,
+            "equation": "(1 - ((1 - (K20884*K22949))*(1 - (K11753))))"
           }
         ],
-        "steps_inline": "step 1: K00794*K00793*(1 - ((1 - (K20884*K22949))*(1 - (K11753))))"
+        "steps_inline": "step 1: K00794  step 2: K00793  step 3: (1 - ((1 - (K20884*K22949))*(1 - (K11753))))"
       }
     ]
   },
@@ -1740,30 +1804,46 @@
         "steps": [
           {
             "step": 1,
-            "equation": "(K03148)*(K03154)*K03151"
+            "equation": "(K03148)*(K03154)"
+          },
+          {
+            "step": 2,
+            "equation": "K03151"
           }
         ],
-        "steps_inline": "step 1: (K03148)*(K03154)*K03151"
+        "steps_inline": "step 1: (K03148)*(K03154)  step 2: K03151"
       },
       {
         "line": 2,
         "steps": [
           {
             "step": 1,
-            "equation": "K03150*K03149"
+            "equation": "K03150"
+          },
+          {
+            "step": 2,
+            "equation": "K03149"
           }
         ],
-        "steps_inline": "step 1: K03150*K03149"
+        "steps_inline": "step 1: K03150  step 2: K03149"
       },
       {
         "line": 3,
         "steps": [
           {
             "step": 1,
-            "equation": "K03147*(1 - ((1 - (K00941*K00788))*(1 - (K14153))*(1 - (K21219))))*K00946"
+            "equation": "K03147"
+          },
+          {
+            "step": 2,
+            "equation": "(1 - ((1 - (K00941*K00788))*(1 - (K14153))*(1 - (K21219))))"
+          },
+          {
+            "step": 3,
+            "equation": "K00946"
           }
         ],
-        "steps_inline": "step 1: K03147*(1 - ((1 - (K00941*K00788))*(1 - (K14153))*(1 - (K21219))))*K00946"
+        "steps_inline": "step 1: K03147  step 2: (1 - ((1 - (K00941*K00788))*(1 - (K14153))*(1 - (K21219))))  step 3: K00946"
       }
     ]
   },
@@ -1775,10 +1855,14 @@
         "steps": [
           {
             "step": 1,
-            "equation": "(1 - ((1 - (K01584))*(1 - (K01585))*(1 - (K02626))))*K01480"
+            "equation": "(1 - ((1 - (K01584))*(1 - (K01585))*(1 - (K02626))))"
+          },
+          {
+            "step": 2,
+            "equation": "K01480"
           }
         ],
-        "steps_inline": "step 1: (1 - ((1 - (K01584))*(1 - (K01585))*(1 - (K02626))))*K01480"
+        "steps_inline": "step 1: (1 - ((1 - (K01584))*(1 - (K01585))*(1 - (K02626))))  step 2: K01480"
       },
       {
         "line": 2,
@@ -2410,20 +2494,60 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K00626*K00023*K17865*K14446*K14447*K14448*K14449*K08691*K14451"
+            "equation": "K00626"
+          },
+          {
+            "step": 2,
+            "equation": "K00023"
+          },
+          {
+            "step": 3,
+            "equation": "K17865"
+          },
+          {
+            "step": 4,
+            "equation": "K14446"
+          },
+          {
+            "step": 5,
+            "equation": "K14447"
+          },
+          {
+            "step": 6,
+            "equation": "K14448"
+          },
+          {
+            "step": 7,
+            "equation": "K14449"
+          },
+          {
+            "step": 8,
+            "equation": "K08691"
+          },
+          {
+            "step": 9,
+            "equation": "K14451"
           }
         ],
-        "steps_inline": "step 1: K00626*K00023*K17865*K14446*K14447*K14448*K14449*K08691*K14451"
+        "steps_inline": "step 1: K00626  step 2: K00023  step 3: K17865  step 4: K14446  step 5: K14447  step 6: K14448  step 7: K14449  step 8: K08691  step 9: K14451"
       },
       {
         "line": 2,
         "steps": [
           {
             "step": 1,
-            "equation": "(K01965)*(K01966)*K05606*K01847"
+            "equation": "(K01965)*(K01966)"
+          },
+          {
+            "step": 2,
+            "equation": "K05606"
+          },
+          {
+            "step": 3,
+            "equation": "K01847"
           }
         ],
-        "steps_inline": "step 1: (K01965)*(K01966)*K05606*K01847"
+        "steps_inline": "step 1: (K01965)*(K01966)  step 2: K05606  step 3: K01847"
       }
     ]
   },
@@ -2555,20 +2679,64 @@
         "steps": [
           {
             "step": 1,
-            "equation": "(((K02160)*(K01961))*(K01962))*(K01963)*K14468*K14469*K15052*K05606*(1 - ((1 - (K01847))*(1 - ((K01848)*(K01849)))))*(K14471)*(K14472)*((K00239)*(K00240))*(K00241)*K01679"
+            "equation": "(((K02160)*(K01961))*(K01962))*(K01963)"
+          },
+          {
+            "step": 2,
+            "equation": "K14468"
+          },
+          {
+            "step": 3,
+            "equation": "K14469"
+          },
+          {
+            "step": 4,
+            "equation": "K15052"
+          },
+          {
+            "step": 5,
+            "equation": "K05606"
+          },
+          {
+            "step": 6,
+            "equation": "(1 - ((1 - (K01847))*(1 - ((K01848)*(K01849)))))"
+          },
+          {
+            "step": 7,
+            "equation": "(K14471)*(K14472)"
+          },
+          {
+            "step": 8,
+            "equation": "((K00239)*(K00240))*(K00241)"
+          },
+          {
+            "step": 9,
+            "equation": "K01679"
           }
         ],
-        "steps_inline": "step 1: (((K02160)*(K01961))*(K01962))*(K01963)*K14468*K14469*K15052*K05606*(1 - ((1 - (K01847))*(1 - ((K01848)*(K01849)))))*(K14471)*(K14472)*((K00239)*(K00240))*(K00241)*K01679"
+        "steps_inline": "step 1: (((K02160)*(K01961))*(K01962))*(K01963)  step 2: K14468  step 3: K14469  step 4: K15052  step 5: K05606  step 6: (1 - ((1 - (K01847))*(1 - ((K01848)*(K01849)))))  step 7: (K14471)*(K14472)  step 8: ((K00239)*(K00240))*(K00241)  step 9: K01679"
       },
       {
         "line": 2,
         "steps": [
           {
             "step": 1,
-            "equation": "K08691*K14449*K14470*K09709"
+            "equation": "K08691"
+          },
+          {
+            "step": 2,
+            "equation": "K14449"
+          },
+          {
+            "step": 3,
+            "equation": "K14470"
+          },
+          {
+            "step": 4,
+            "equation": "K09709"
           }
         ],
-        "steps_inline": "step 1: K08691*K14449*K14470*K09709"
+        "steps_inline": "step 1: K08691  step 2: K14449  step 3: K14470  step 4: K09709"
       }
     ]
   },
@@ -2634,10 +2802,14 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K11212*K12234"
+            "equation": "K11212"
+          },
+          {
+            "step": 2,
+            "equation": "K12234"
           }
         ],
-        "steps_inline": "step 1: K11212*K12234"
+        "steps_inline": "step 1: K11212  step 2: K12234"
       }
     ]
   },
@@ -4891,10 +5063,26 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K19412*K05828*K05829*K05830*K05831"
+            "equation": "K19412"
+          },
+          {
+            "step": 2,
+            "equation": "K05828"
+          },
+          {
+            "step": 3,
+            "equation": "K05829"
+          },
+          {
+            "step": 4,
+            "equation": "K05830"
+          },
+          {
+            "step": 5,
+            "equation": "K05831"
           }
         ],
-        "steps_inline": "step 1: K19412*K05828*K05829*K05830*K05831"
+        "steps_inline": "step 1: K19412  step 2: K05828  step 3: K05829  step 4: K05830  step 5: K05831"
       }
     ]
   },
@@ -5668,10 +5856,26 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K21181*K21182*K16431*K21184*K21185"
+            "equation": "K21181"
+          },
+          {
+            "step": 2,
+            "equation": "K21182"
+          },
+          {
+            "step": 3,
+            "equation": "K16431"
+          },
+          {
+            "step": 4,
+            "equation": "K21184"
+          },
+          {
+            "step": 5,
+            "equation": "K21185"
           }
         ],
-        "steps_inline": "step 1: K21181*K21182*K16431*K21184*K21185"
+        "steps_inline": "step 1: K21181  step 2: K21182  step 3: K16431  step 4: K21184  step 5: K21185"
       }
     ]
   },
@@ -5693,10 +5897,18 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K21181*K21182*K21188"
+            "equation": "K21181"
+          },
+          {
+            "step": 2,
+            "equation": "K21182"
+          },
+          {
+            "step": 3,
+            "equation": "K21188"
           }
         ],
-        "steps_inline": "step 1: K21181*K21182*K21188"
+        "steps_inline": "step 1: K21181  step 2: K21182  step 3: K21188"
       }
     ]
   },
@@ -5748,20 +5960,52 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K21254*K21255*K21256*K21257*K21258"
+            "equation": "K21254"
+          },
+          {
+            "step": 2,
+            "equation": "K21255"
+          },
+          {
+            "step": 3,
+            "equation": "K21256"
+          },
+          {
+            "step": 4,
+            "equation": "K21257"
+          },
+          {
+            "step": 5,
+            "equation": "K21258"
           }
         ],
-        "steps_inline": "step 1: K21254*K21255*K21256*K21257*K21258"
+        "steps_inline": "step 1: K21254  step 2: K21255  step 3: K21256  step 4: K21257  step 5: K21258"
       },
       {
         "line": 2,
         "steps": [
           {
             "step": 1,
-            "equation": "K21259*K21260*K21261*K21262*K21263"
+            "equation": "K21259"
+          },
+          {
+            "step": 2,
+            "equation": "K21260"
+          },
+          {
+            "step": 3,
+            "equation": "K21261"
+          },
+          {
+            "step": 4,
+            "equation": "K21262"
+          },
+          {
+            "step": 5,
+            "equation": "K21263"
           }
         ],
-        "steps_inline": "step 1: K21259*K21260*K21261*K21262*K21263"
+        "steps_inline": "step 1: K21259  step 2: K21260  step 3: K21261  step 4: K21262  step 5: K21263"
       }
     ]
   },
@@ -5855,20 +6099,48 @@
         "steps": [
           {
             "step": 1,
-            "equation": "(K21780)*(K21781)*K21782*K21783*K21784*K21785*K21786"
+            "equation": "(K21780)*(K21781)"
+          },
+          {
+            "step": 2,
+            "equation": "K21782"
+          },
+          {
+            "step": 3,
+            "equation": "K21783"
+          },
+          {
+            "step": 4,
+            "equation": "K21784"
+          },
+          {
+            "step": 5,
+            "equation": "K21785"
+          },
+          {
+            "step": 6,
+            "equation": "K21786"
           }
         ],
-        "steps_inline": "step 1: (K21780)*(K21781)*K21782*K21783*K21784*K21785*K21786"
+        "steps_inline": "step 1: (K21780)*(K21781)  step 2: K21782  step 3: K21783  step 4: K21784  step 5: K21785  step 6: K21786"
       },
       {
         "line": 2,
         "steps": [
           {
             "step": 1,
-            "equation": "K21428*K21778*K21779"
+            "equation": "K21428"
+          },
+          {
+            "step": 2,
+            "equation": "K21778"
+          },
+          {
+            "step": 3,
+            "equation": "K21779"
           }
         ],
-        "steps_inline": "step 1: K21428*K21778*K21779"
+        "steps_inline": "step 1: K21428  step 2: K21778  step 3: K21779"
       },
       {
         "line": 3,
@@ -5890,20 +6162,48 @@
         "steps": [
           {
             "step": 1,
-            "equation": "(K21780)*(K21781)*K21782*K21783*K21784*K21785*K27675"
+            "equation": "(K21780)*(K21781)"
+          },
+          {
+            "step": 2,
+            "equation": "K21782"
+          },
+          {
+            "step": 3,
+            "equation": "K21783"
+          },
+          {
+            "step": 4,
+            "equation": "K21784"
+          },
+          {
+            "step": 5,
+            "equation": "K21785"
+          },
+          {
+            "step": 6,
+            "equation": "K27675"
           }
         ],
-        "steps_inline": "step 1: (K21780)*(K21781)*K21782*K21783*K21784*K21785*K27675"
+        "steps_inline": "step 1: (K21780)*(K21781)  step 2: K21782  step 3: K21783  step 4: K21784  step 5: K21785  step 6: K27675"
       },
       {
         "line": 2,
         "steps": [
           {
             "step": 1,
-            "equation": "K21791*K21792*K21793"
+            "equation": "K21791"
+          },
+          {
+            "step": 2,
+            "equation": "K21792"
+          },
+          {
+            "step": 3,
+            "equation": "K21793"
           }
         ],
-        "steps_inline": "step 1: K21791*K21792*K21793"
+        "steps_inline": "step 1: K21791  step 2: K21792  step 3: K21793"
       },
       {
         "line": 3,
@@ -6663,10 +6963,18 @@
         "steps": [
           {
             "step": 1,
-            "equation": "(K11263)*(K18472)*K00645*K11608"
+            "equation": "(K11263)*(K18472)"
+          },
+          {
+            "step": 2,
+            "equation": "K00645"
+          },
+          {
+            "step": 3,
+            "equation": "K11608"
           }
         ],
-        "steps_inline": "step 1: (K11263)*(K18472)*K00645*K11608"
+        "steps_inline": "step 1: (K11263)*(K18472)  step 2: K00645  step 3: K11608"
       },
       {
         "line": 3,
@@ -6698,20 +7006,32 @@
         "steps": [
           {
             "step": 1,
-            "equation": "(K11263)*(K18472)*K00645*K11608"
+            "equation": "(K11263)*(K18472)"
+          },
+          {
+            "step": 2,
+            "equation": "K00645"
+          },
+          {
+            "step": 3,
+            "equation": "K11608"
           }
         ],
-        "steps_inline": "step 1: (K11263)*(K18472)*K00645*K11608"
+        "steps_inline": "step 1: (K11263)*(K18472)  step 2: K00645  step 3: K11608"
       },
       {
         "line": 3,
         "steps": [
           {
             "step": 1,
-            "equation": "((((K11609)*(K11610))*(K27071))*(K27072))*(K11611)*((((K27070)*(K11610))*(K27072))*((1 - ((1 - (K27073))*(1 - (K27074))))))*(K11611)"
+            "equation": "((((K11609)*(K11610))*(K27071))*(K27072))*(K11611)"
+          },
+          {
+            "step": 2,
+            "equation": "((((K27070)*(K11610))*(K27072))*((1 - ((1 - (K27073))*(1 - (K27074))))))*(K11611)"
           }
         ],
-        "steps_inline": "step 1: ((((K11609)*(K11610))*(K27071))*(K27072))*(K11611)*((((K27070)*(K11610))*(K27072))*((1 - ((1 - (K27073))*(1 - (K27074))))))*(K11611)"
+        "steps_inline": "step 1: ((((K11609)*(K11610))*(K27071))*(K27072))*(K11611)  step 2: ((((K27070)*(K11610))*(K27072))*((1 - ((1 - (K27073))*(1 - (K27074))))))*(K11611)"
       }
     ]
   },
@@ -6733,10 +7053,22 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K12428*K12437*K27306*K18851"
+            "equation": "K12428"
+          },
+          {
+            "step": 2,
+            "equation": "K12437"
+          },
+          {
+            "step": 3,
+            "equation": "K27306"
+          },
+          {
+            "step": 4,
+            "equation": "K18851"
           }
         ],
-        "steps_inline": "step 1: K12428*K12437*K27306*K18851"
+        "steps_inline": "step 1: K12428  step 2: K12437  step 3: K27306  step 4: K18851"
       }
     ]
   },
@@ -6826,30 +7158,54 @@
         "steps": [
           {
             "step": 1,
-            "equation": "(K03148)*(K03154)*K03151"
+            "equation": "(K03148)*(K03154)"
+          },
+          {
+            "step": 2,
+            "equation": "K03151"
           }
         ],
-        "steps_inline": "step 1: (K03148)*(K03154)*K03151"
+        "steps_inline": "step 1: (K03148)*(K03154)  step 2: K03151"
       },
       {
         "line": 2,
         "steps": [
           {
             "step": 1,
-            "equation": "K03153*K03149*K10810"
+            "equation": "K03153"
+          },
+          {
+            "step": 2,
+            "equation": "K03149"
+          },
+          {
+            "step": 3,
+            "equation": "K10810"
           }
         ],
-        "steps_inline": "step 1: K03153*K03149*K10810"
+        "steps_inline": "step 1: K03153  step 2: K03149  step 3: K10810"
       },
       {
         "line": 3,
         "steps": [
           {
             "step": 1,
-            "equation": "K03147*K00941*K00788*K00946"
+            "equation": "K03147"
+          },
+          {
+            "step": 2,
+            "equation": "K00941"
+          },
+          {
+            "step": 3,
+            "equation": "K00788"
+          },
+          {
+            "step": 4,
+            "equation": "K00946"
           }
         ],
-        "steps_inline": "step 1: K03147*K00941*K00788*K00946"
+        "steps_inline": "step 1: K03147  step 2: K00941  step 3: K00788  step 4: K00946"
       }
     ]
   },
@@ -6871,10 +7227,18 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K03147*(1 - ((1 - (K00941*(1 - ((1 - (K00788))*(1 - (K21220))))))*(1 - (K21219))))*K00946"
+            "equation": "K03147"
+          },
+          {
+            "step": 2,
+            "equation": "(1 - ((1 - (K00941*(1 - ((1 - (K00788))*(1 - (K21220))))))*(1 - (K21219))))"
+          },
+          {
+            "step": 3,
+            "equation": "K00946"
           }
         ],
-        "steps_inline": "step 1: K03147*(1 - ((1 - (K00941*(1 - ((1 - (K00788))*(1 - (K21220))))))*(1 - (K21219))))*K00946"
+        "steps_inline": "step 1: K03147  step 2: (1 - ((1 - (K00941*(1 - ((1 - (K00788))*(1 - (K21220))))))*(1 - (K21219))))  step 3: K00946"
       }
     ]
   },
@@ -7425,20 +7789,32 @@
         "steps": [
           {
             "step": 1,
-            "equation": "K09733*K19793*K07144"
+            "equation": "K09733"
+          },
+          {
+            "step": 2,
+            "equation": "K19793"
+          },
+          {
+            "step": 3,
+            "equation": "K07144"
           }
         ],
-        "steps_inline": "step 1: K09733*K19793*K07144"
+        "steps_inline": "step 1: K09733  step 2: K19793  step 3: K07144"
       },
       {
         "line": 2,
         "steps": [
           {
             "step": 1,
-            "equation": "K18933*K06914"
+            "equation": "K18933"
+          },
+          {
+            "step": 2,
+            "equation": "K06914"
           }
         ],
-        "steps_inline": "step 1: K18933*K06914"
+        "steps_inline": "step 1: K18933  step 2: K06914"
       },
       {
         "line": 3,

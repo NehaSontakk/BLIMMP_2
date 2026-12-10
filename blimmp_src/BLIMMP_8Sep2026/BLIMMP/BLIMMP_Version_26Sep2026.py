@@ -1508,6 +1508,14 @@ class CalculateModuleProbabilities:
                 E_after  = float(gpath["p_after"].sum())
                 n_steps  = int(len(gpath))
                 ps = n_steps * 0.1
+
+                # KOs for this path -- used for the module-level KO list and the fewest-KOs tiebreak below
+                path_kos = set()
+                if "best_path_kos" in gpath.columns:
+                    for v in gpath["best_path_kos"].fillna(""):
+                        path_kos.update(k.strip().upper() for k in str(v).split(",") if k.strip())
+                # raw HMM score for this path -- tiebreak, same as the single-line per-step tiebreak
+                path_raw_score = float(gpath["best_path_raw_score"].fillna(float("-inf")).max()) if "best_path_raw_score" in gpath.columns else float("-inf")
                 alpha_p = freq * ps
                 beta_p  = (1 - freq) * ps
                 a_post  = alpha_p + E_after
@@ -1527,6 +1535,9 @@ class CalculateModuleProbabilities:
                 path_rows.append({
                     "path": path_id,
                     "n_steps": n_steps,
+                    "n_kos": len(path_kos),
+                    "kos": path_kos,
+                    "raw_score": path_raw_score,
                     "E_before": E_before,
                     "E_after": E_after,
                     "conf_before": conf_before,
@@ -1557,8 +1568,13 @@ class CalculateModuleProbabilities:
                     )
 
 
-            # choose winning path by max conf_after
-            best = max(path_rows, key=lambda r: r["conf_after"])
+            # winner = highest conf_after; on a genuine tie: higher raw score, then fewest KOs, then lexicographic KO-set
+            max_conf = max(r["conf_after"] for r in path_rows)
+            tied = [r for r in path_rows if math.isclose(r["conf_after"], max_conf, rel_tol=1e-12, abs_tol=1e-15)]
+            if len(tied) > 1:
+                max_raw = max(r["raw_score"] for r in tied)
+                tied = [r for r in tied if math.isclose(r["raw_score"], max_raw, rel_tol=1e-12, abs_tol=1e-15)]
+            best = min(tied, key=lambda r: (r["n_kos"], sorted(r["kos"]))) if len(tied) > 1 else tied[0]
             mod_eq = module_dict_multiline.get(mod_id, {}).get("module_equation", "")
 
             rows_modules.append({
@@ -1578,6 +1594,7 @@ class CalculateModuleProbabilities:
                 "hdi_low": best["hdi_low"],
                 "hdi_high": best["hdi_high"],
                 "effect_size": best["effect_size"],
+                "winning_path": best["path"],
             })
             if verbose:
                 logging.debug(
@@ -1643,6 +1660,7 @@ class ModuleBestPath:
                         "step": st["step"],
                         "best_path_score": score,
                         "best_path_kos": ",".join(sorted(kos)),
+                        "best_path_raw_score": self._tie_score(kos),
                     })
                 except Exception as e:
                     failures.append({
@@ -1666,6 +1684,7 @@ class ModuleBestPath:
                             "step": f"{line_no}.{st['step']}",
                             "best_path_score": score,
                             "best_path_kos": ",".join(sorted(kos)),
+                            "best_path_raw_score": self._tie_score(kos),
                         })
                     except Exception as e:
                         failures.append({
@@ -1771,8 +1790,10 @@ class ModuleBestPath:
             return score, path
 
         if isinstance(node, self._OR):
+            # 1.0-ties only: higher raw score wins, then fewest KOs, then lexicographic KO-set
             best_s = -1.0
             best_path: Set[str] = set()
+            best_n_kos = 10**9
             best_tie = float("-inf")
 
             for ch in node.kids:
@@ -1780,18 +1801,22 @@ class ModuleBestPath:
 
                 if s > best_s:
                     best_s, best_path = s, ks
+                    best_n_kos = len(ks)
                     best_tie = self._tie_score(ks) if abs(s - 1.0) < 1e-12 else float("-inf")
                     continue
 
-                # tie on probability
+                # tie on probability -- tiebreak chain only engages at 1.0
                 if abs(s - best_s) < 1e-12 and abs(s - 1.0) < 1e-12:
                     tie = self._tie_score(ks)
+                    n_kos = len(ks)
                     if tie > best_tie:
-                        best_s, best_path, best_tie = s, ks, tie
+                        best_s, best_path, best_n_kos, best_tie = s, ks, n_kos, tie
                     elif abs(tie - best_tie) < 1e-12:
-                        # deterministic fallback: pick lexicographically smallest KO-set
-                        if sorted(ks) < sorted(best_path):
-                            best_s, best_path, best_tie = s, ks, tie
+                        if n_kos < best_n_kos:
+                            best_s, best_path, best_n_kos, best_tie = s, ks, n_kos, tie
+                        elif n_kos == best_n_kos:
+                            if sorted(ks) < sorted(best_path):
+                                best_s, best_path, best_n_kos, best_tie = s, ks, n_kos, tie
 
             return (0.0 if best_s < 0 else best_s), best_path
 
@@ -1843,7 +1868,10 @@ class ModuleBestPath:
     
 
     @staticmethod
-    def compute_module_best_paths(steps_df):
+    def compute_module_best_paths(steps_df, multiline_winning_paths: dict = None):
+        # multiline_winning_paths: {module: winning_path_id} from calculate_multiline_module_confidence_from_steps; falls back to the old raw-score/fewest-KOs pick only if a module is missing from it
+        if multiline_winning_paths is None:
+            multiline_winning_paths = {}
         module_best_rows = []
 
         for module, g in steps_df.groupby("module", sort=False):
@@ -1855,7 +1883,20 @@ class ModuleBestPath:
                         all_kos.extend(r["best_path_kos"].split(","))
 
                 module_best_rows.append({"module": module,"module_best_path_kos": ",".join(sorted(set(all_kos))),})
+            elif module in multiline_winning_paths:
+                winning_path = str(multiline_winning_paths[module])
+                g = g.copy()
+                g["line"] = g["step"].astype(str).str.split(".").str[0]
+                kos = []
+                for _, r in g[g["line"] == winning_path].iterrows():
+                    if pd.notna(r["best_path_kos"]) and r["best_path_kos"] != "":
+                        kos.extend(r["best_path_kos"].split(","))
+                module_best_rows.append({
+                    "module": module,
+                    "module_best_path_kos": ",".join(sorted(set(kos))),
+                })
             else:
+                logging.warning("compute_module_best_paths: no winning_path for multiline module %s, using raw-score fallback", module)
                 best_score = -1.0
                 best_kos = ""
                 best_ko_count = 10**9
@@ -2567,11 +2608,9 @@ class SubstitutionPipeline:
 
                 steps_v2 = steps_v2.merge(
                     best_steps_v2[["module", "multiline", "step",
-                                   "best_path_score", "best_path_kos"]],
+                                   "best_path_score", "best_path_kos", "best_path_raw_score"]],
                     on=["module", "multiline", "step"], how="left",
                 )
-                module_best_v2 = ModuleBestPath.compute_module_best_paths(steps_v2)
-
                 # Module probabilities AFTER substitution
                 # BUGFIX (Aug 2026): cast to bool first -- "multiline" arrives as object
                 # dtype, and ~ on object does bitwise negation (True -> -1),
@@ -2591,6 +2630,9 @@ class SubstitutionPipeline:
                     module_frequencies=module_frequencies,
                     verbose=verbose,
                 )
+                # compute_module_best_paths now runs after modules_v2_multi so it can consume its winning_path decision
+                winning_path_map_v2 = dict(zip(modules_v2_multi["module"], modules_v2_multi["winning_path"])) if "winning_path" in modules_v2_multi.columns else {}
+                module_best_v2 = ModuleBestPath.compute_module_best_paths(steps_v2, multiline_winning_paths=winning_path_map_v2)
                 modules_v2 = pd.concat(
                     [modules_v2_single, modules_v2_multi], ignore_index=True
                 )
@@ -3546,6 +3588,38 @@ class FileWriters:
 
         v2_idx = modules_v2.set_index("module")
 
+        # Per-module step groups, used below to recompute module_best_path_reactions
+        # from steps_v2_out (already substitute-aware via _fill_sub_reactions —
+        # see SubstitutionPipeline.run). For a sequential (single-line) module
+        # every step's KOs genuinely belong to the one reported path, so unioning
+        # all of a module's step rows is correct. A MULTILINE module instead has
+        # several alternative routes (steps "1.1","2.1","3.1",... are different
+        # lines, not sequential steps), and module_best_path_kos is just the
+        # winning line's KOs — unioning every row would wrongly pull in the
+        # rejected lines' reactions too. So below, a step row is only unioned in
+        # when its own best_path_kos are a subset of the module's final
+        # module_best_path_kos: true for every step of a single-line module
+        # (they jointly make up that set) and true only for the winning line's
+        # step(s) of a multiline module.
+        steps_v2_out = sub_result.get("steps_v2_out")
+        module_step_groups = {}
+        if steps_v2_out is not None and not steps_v2_out.empty and "best_path_reactions" in steps_v2_out.columns:
+            module_step_groups = {mid_: grp for mid_, grp in steps_v2_out.groupby("module")}
+
+        def _reactions_for_winning_path(mid_, winning_kos_str):
+            grp = module_step_groups.get(mid_)
+            if grp is None:
+                return None
+            winning_kos = {k.strip().upper() for k in str(winning_kos_str or "").split(",") if k.strip()}
+            if not winning_kos:
+                return None
+            rxns = set()
+            for _, srow in grp.iterrows():
+                step_kos = {k.strip().upper() for k in str(srow.get("best_path_kos", "") or "").split(",") if k.strip()}
+                if step_kos and step_kos.issubset(winning_kos):
+                    rxns.update(r for r in str(srow.get("best_path_reactions", "") or "").split(",") if r)
+            return ",".join(sorted(rxns))
+
         for i, row in merged.iterrows():
             mid = row["module"]
             if mid not in v2_idx.index:
@@ -3562,6 +3636,17 @@ class FileWriters:
             # module's overall call unchanged.
             if "module_best_path_kos" in v2_row.index:
                 merged.at[i, "module_best_path_kos"] = v2_row["module_best_path_kos"]
+
+                # Keep best_path_reactions in lockstep with the best_path_kos
+                # update above — same (unconditional) gate, so the two columns
+                # never disagree about which enzyme/reaction is actually on
+                # the reported path, even when delta is 0. Restricted to the
+                # winning line's steps (see _reactions_for_winning_path) so a
+                # multiline module's rejected alternative routes don't leak
+                # their reactions into the reported path.
+                new_rxns = _reactions_for_winning_path(mid, v2_row["module_best_path_kos"])
+                if new_rxns is not None:
+                    merged.at[i, "module_best_path_reactions"] = new_rxns
 
             if delta > 1e-100:   # if substitution helped at all
                 merged.at[i, "module_probability_after"] = conf_v2
@@ -3684,15 +3769,6 @@ class BlimmpPipeline:
         steps_df_single = CalculateModuleProbabilities.evaluate_step_probabilities(single_only,dk_update_calculations,before_col="Dk",after_col="Dk_Neighbor",verbose=self.cfg.verbose)
         #steps_df["multiline"] = False
 
-
-        modules_df_single = CalculateModuleProbabilities.calculate_module_confidence(
-        steps_df=steps_df_single,
-        module_dict=single_only,
-        genome_completeness=self.cfg.sigma,  
-        module_frequencies=module_freq_dict,
-        verbose=self.cfg.verbose)
-
-
         # 2) multiline (new)
         steps_df_multi = CalculateModuleProbabilities.evaluate_multiline_step_probabilities(
             multi_only, dk_update_calculations,
@@ -3700,6 +3776,37 @@ class BlimmpPipeline:
             step_format="path.step",
             verbose=self.cfg.verbose
         )
+
+        # ModuleBestPath (per-step KO selection) runs before the multiline confidence calc so best_path_kos is available for its fewest-KOs tiebreak
+        best_paths = ModuleBestPath(
+            module_eq=module_eq,
+            ko_df=dk_update_calculations,
+            ko_id_col="KO id",
+            ko_prob_col="Dk_Neighbor",
+            score_col="score",
+            keep_duplicate_kos="max",
+        )
+
+        best_steps_df, best_failures_df = best_paths.run_all()
+
+        if self.cfg.verbose:
+            best_failures_df.to_csv(
+                f"{self.cfg.output_prefix}_best_path_fails.csv", index=False)
+
+        best_steps_df["step"] = best_steps_df["step"].astype(str)
+        steps_df_multi["step"] = steps_df_multi["step"].astype(str)
+        steps_df_multi = steps_df_multi.merge(
+            best_steps_df[["module","multiline","step","best_path_score","best_path_kos","best_path_raw_score"]],
+            on=["module","multiline","step"],
+            how="left"
+        )
+
+        modules_df_single = CalculateModuleProbabilities.calculate_module_confidence(
+        steps_df=steps_df_single,
+        module_dict=single_only,
+        genome_completeness=self.cfg.sigma,
+        module_frequencies=module_freq_dict,
+        verbose=self.cfg.verbose)
 
         modules_df_multi = CalculateModuleProbabilities.calculate_multiline_module_confidence_from_steps(
             steps_df_multi,
@@ -3709,44 +3816,32 @@ class BlimmpPipeline:
             verbose=self.cfg.verbose
         )
 
-
-        best_paths = ModuleBestPath(
-            module_eq=module_eq,
-            ko_df=dk_update_calculations,
-            ko_id_col="KO id",
-            ko_prob_col="Dk_Neighbor",
-            score_col="score",         
-            keep_duplicate_kos="max",
-        )
-
-
-        best_steps_df, best_failures_df = best_paths.run_all()
-
-        if self.cfg.verbose:
-            best_failures_df.to_csv(
-                f"{self.cfg.output_prefix}_best_path_fails.csv", index=False)
-
         steps_df   = pd.concat([steps_df_single, steps_df_multi], ignore_index=True).sort_values(["module","multiline","step"]).reset_index(drop=True)
-
         steps_df["step"] = steps_df["step"].astype(str)
-        best_steps_df["step"] = best_steps_df["step"].astype(str)
 
+        # steps_df_multi already has best_path_score/best_path_kos/best_path_raw_score merged in; this fills them in for steps_df_single too
         steps_df = steps_df.merge(
-            best_steps_df[["module","multiline","step","best_path_score","best_path_kos"]],
+            best_steps_df[["module","multiline","step","best_path_score","best_path_kos","best_path_raw_score"]],
             on=["module","multiline","step"],
-            how="left"
+            how="left",
+            suffixes=("", "_dup"),
         )
+        for col in ("best_path_score", "best_path_kos", "best_path_raw_score"):
+            dup_col = f"{col}_dup"
+            if dup_col in steps_df.columns:
+                steps_df[col] = steps_df[col].where(steps_df[col].notna(), steps_df[dup_col])
+                steps_df.drop(columns=[dup_col], inplace=True)
 
         ko_to_reactions = File_Helpers.ko_to_reactions_dict(str(self.paths.ko_reaction_path))
 
         module_reaction_map = File_Helpers.load_module_reactions(self.paths.module_reaction_dir)
         steps_df["best_path_reactions"] = steps_df.apply(lambda row: File_Helpers.reactions_for_module_bestpath(module_reaction_map, row["module"], row["best_path_kos"]),axis=1)
 
-
-        module_best_df = best_paths.compute_module_best_paths(steps_df)
+        # compute_module_best_paths now runs after modules_df_multi so it can consume its winning_path decision
+        winning_path_map = dict(zip(modules_df_multi["module"], modules_df_multi["winning_path"])) if "winning_path" in modules_df_multi.columns else {}
+        module_best_df = best_paths.compute_module_best_paths(steps_df, multiline_winning_paths=winning_path_map)
         modules_df = pd.concat([modules_df_single, modules_df_multi], ignore_index=True).sort_values(["module"]).reset_index(drop=True)
         modules_df = modules_df.merge(module_best_df, on="module", how="left")
-        #print(modules_df.columns)
         modules_df["module_best_path_reactions"] = modules_df.apply(lambda row: File_Helpers.reactions_for_module_bestpath(module_reaction_map, row["module"], row["module_best_path_kos"]),axis=1)
         # Load module descriptions and add to steps_df and modules_df
         module_descriptions = File_Helpers.load_module_descriptions(self.paths.module_descriptions_path)       
